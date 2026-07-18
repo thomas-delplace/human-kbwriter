@@ -1,2 +1,2 @@
-import { KBLayoutName } from "./core/kbLayouts";
-export type { KBLayoutName };
+import { KB } from "./core/types/KBTypes";
+export type { KB };

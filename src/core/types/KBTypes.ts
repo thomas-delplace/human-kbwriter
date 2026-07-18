@@ -16,9 +16,416 @@
 
 /**
  * 
- * # KBProse namespace
+ * # KB namespace
  * 
- * ## Nodes
+ */
+export namespace KB {}
+
+
+/**
+ * ***
+ * 
+ * ## KB.Keyboard namespace
+ * 
+ */
+export namespace KB.Keyboard {
+
+    /**
+     * ## `KB.Keyboard.Row`
+     *
+     * Represents one horizontal row in an approximate keyboard matrix.
+     * Empty strings may be used as placeholders to preserve the physical offset between rows.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const homeRow: KB.Keyboard.Row = [
+     *   '', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l',
+     * ]
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const numberRow = [
+     *   '`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
+     * ] satisfies KB.Keyboard.Row
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type Row = string[]
+
+    /**
+     * ## `KB.Keyboard.Layout`
+     *
+     * Describes a keyboard layout using identifying metadata and an approximate matrix of unmodified keys.
+     * Each nested row follows `KB.Keyboard.Row`; empty strings represent spacing or missing physical keys.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const layout: KB.Keyboard.Layout = {
+     *   id: 'en-US-compact-qwerty',
+     *   label: 'Compact US QWERTY',
+     *   locales: 'en-US',
+     *   script: 'Latn',
+     *   direction: 'ltr',
+     *   matrix: [
+     *     ['q', 'w', 'e', 'r', 't', 'y'],
+     *     ['', 'a', 's', 'd', 'f', 'g'],
+     *   ],
+     * }
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const layout = {
+     *   id: 'fr-BE-compact-azerty',
+     *   label: 'Compact Belgian AZERTY',
+     *   locales: ['fr-BE', 'nl-BE'],
+     *   script: 'Latn',
+     *   direction: 'ltr',
+     *   matrix: [
+     *     ['a', 'z', 'e', 'r', 't', 'y'],
+     *     ['', 'q', 's', 'd', 'f', 'g'],
+     *   ],
+     * } satisfies KB.Keyboard.Layout
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type Layout = {
+    id: string
+    label: string
+    locales: string | readonly string[]
+    script: string
+    direction: "ltr" | "rtl"
+    matrix: readonly Row[]
+    }
+
+    /**
+     * ## `KB.Keyboard.List`
+     *
+     * Represents a string-keyed registry of keyboard layouts.
+     * Every registry value must satisfy the `KB.Keyboard.Layout` contract.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const customLayout: KB.Keyboard.Layout = {
+     *   id: 'en-US-compact-qwerty',
+     *   label: 'Compact US QWERTY',
+     *   locales: 'en-US',
+     *   script: 'Latn',
+     *   direction: 'ltr',
+     *   matrix: [['q', 'w', 'e', 'r', 't', 'y']],
+     * }
+     *
+     * const layouts: KB.Keyboard.List = {
+     *   compactQwerty: customLayout,
+     * }
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const layouts = {
+     *   compactAzerty: {
+     *     id: 'fr-FR-compact-azerty',
+     *     label: 'Compact French AZERTY',
+     *     locales: 'fr-FR',
+     *     script: 'Latn',
+     *     direction: 'ltr',
+     *     matrix: [['a', 'z', 'e', 'r', 't', 'y']],
+     *   },
+     * } satisfies KB.Keyboard.List
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type List = Record < string, Layout >
+
+    /**
+     * ## `KB.Keyboard.Name`
+     *
+     * Represents the name of a keyboard layout included in the built-in layout registry.
+     * Pass a `KB.Keyboard.Layout` instead when using a custom layout.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const layoutName: KB.Keyboard.Name = 'azertyStandard'
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const layoutName = 'qwertyCanadianMultilingual' satisfies KB.Keyboard.Name
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type Name =
+        | "qwertyUs"
+        | "qwertyUk"
+        | "azertyLegacy"
+        | "azertyStandard"
+        | "azertyBelgian"
+        | "qwertyCanadianMultilingual"
+        | "qwertyCanadianFrenchLegacy"
+
+    }
+
+
+/**
+ * ***
+ * 
+ * ## KB.WriterProps namespace
+ * 
+ */
+export namespace KB.WriterProps {
+
+    /**
+     * ## `KB.WriterProps.Behavior`
+     *
+     * Configures the keyboard layout and typing-behavior values used by `KBWriter`.
+     * A built-in layout name or a complete custom layout may be provided.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const behavior: KB.WriterProps.Behavior = {
+     *   layout: 'azertyStandard',
+     *   distance: 1,
+     * }
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const behavior = {
+     *   layout: {
+     *     id: 'en-US-compact-qwerty',
+     *     label: 'Compact US QWERTY',
+     *     locales: 'en-US',
+     *     script: 'Latn',
+     *     direction: 'ltr',
+     *     matrix: [['q', 'w', 'e', 'r', 't', 'y']],
+     *   },
+     *   distance: 2,
+     * } satisfies KB.WriterProps.Behavior
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type Behavior = {
+        /** Name of a built-in layout, or a complete custom keyboard layout. */
+        layout? : KB.Keyboard.Name | KB.Keyboard.Layout
+        /** Maximum matrix distance used when looking up neighboring keys. */
+        distance?: number,
+        /** Clumsiness value represented by a validated integer from `0` to `100`. */
+        clumsiness?: KB.Num.Int0To100
+        /** Typing-speed value represented by a validated integer from `0` to `100`. */
+        speed?:KB.Num.Int0To100
+    }
+
+    /**
+     * ## `KB.WriterProps.CompatibleHTMLElement`
+     *
+     * Represents any native HTML element currently accepted as `KBWriter` child content.
+     * Use `KB.WriterProps.CompatibleChildren` when passing a collection or a non-empty array.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const paragraph: KB.WriterProps.CompatibleHTMLElement =
+     *   document.createElement('p')
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const heading = document.createElement('h2') satisfies KB.WriterProps.CompatibleHTMLElement
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type CompatibleHTMLElement =
+        | HTMLParagraphElement
+        | HTMLLinkElement
+        | HTMLLabelElement
+        | HTMLOListElement
+        | HTMLUListElement
+        | HTMLLIElement
+        | HTMLHRElement
+        | HTMLHeadingElement
+        | HTMLSpanElement
+        | HTMLQuoteElement
+        | HTMLTableCaptionElement
+        | HTMLInputElement
+        | HTMLTableRowElement
+
+    /**
+     * ## `KB.WriterProps.NonEmptyCompatibleHTMLElementsArray`
+     *
+     * Represents an array containing at least one `KB.WriterProps.CompatibleHTMLElement`.
+     * The tuple shape prevents an empty array from satisfying this type.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const elements: KB.WriterProps.NonEmptyCompatibleHTMLElementsArray = [
+     *   document.createElement('p'),
+     * ]
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const elements = [
+     *   document.createElement('p'),
+     *   document.createElement('hr'),
+     * ] satisfies KB.WriterProps.NonEmptyCompatibleHTMLElementsArray
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type NonEmptyCompatibleHTMLElementsArray = [
+        CompatibleHTMLElement,
+        ...CompatibleHTMLElement[]
+    ]
+
+    /**
+     * ## `KB.WriterProps.CompatibleChildren`
+     *
+     * Represents the native HTML content accepted by the `children` property of `KBWriter`.
+     * Content may be an `HTMLCollection`, one compatible element, or a non-empty array of compatible elements.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const children: KB.WriterProps.CompatibleChildren =
+     *   document.createElement('p')
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const children = [
+     *   document.createElement('p'),
+     *   document.createElement('span'),
+     * ] satisfies KB.WriterProps.CompatibleChildren
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type CompatibleChildren = HTMLCollection | CompatibleHTMLElement | NonEmptyCompatibleHTMLElementsArray
+
+    /**
+     * ## `KB.WriterProps.List`
+     *
+     * Represents the complete props contract accepted by `KBWriter`.
+     * It combines optional behavior settings with ProseMirror, TipTap, or compatible native HTML content.
+     *
+     * ***
+     *
+     * @example
+     * **Explicit type annotation**
+     * ```ts
+     * const paragraph = document.createElement('p')
+     *
+     * const props: KB.WriterProps.List = {
+     *   behavior: {
+     *     layout: 'azertyStandard',
+     *     distance: 1,
+     *   },
+     *   children: paragraph,
+     * }
+     * ```
+     *
+     * ***
+     *
+     * @example
+     * **Validation using `satisfies`**
+     * ```ts
+     * const props = {
+     *   behavior: { layout: 'qwertyUs' },
+     *   proseMirror: { type: 'paragraph' },
+     * } satisfies KB.WriterProps.List
+     * ```
+     *
+     * ***
+     *
+     * [Read the documentation](https://github.com/thomas-delplace/human-kbwriter/blob/main/README.md)
+     */
+    export type List = {
+        /** Keyboard and typing-behavior configuration. */
+        behavior?: Behavior
+        /** ProseMirror node supplied as structured content. */
+        proseMirror?: KB.Prose.Node
+        /** TipTap node supplied as structured content. */
+        tipTap?: KB.TipTap.Node
+        /** Compatible native HTML content. */
+        children?: CompatibleChildren
+    }
+}
+
+/**
+ * ***
+ * 
+ * ## KB.Prose namespace
+ * 
+ * ### Nodes
  * ```
  * 
  * .Node
@@ -27,7 +434,7 @@
  * 
  * ```
  * 
- * ### *Inline Nodes*
+ * #### *Inline Nodes*
  * ```
  * 
  *   .HardBreak
@@ -41,7 +448,7 @@
  * 
  * ```
  * 
- * ### *Block Nodes*
+ * #### *Block Nodes*
  * 
  * ```
  * 
@@ -51,7 +458,7 @@
  * 
  * ```
  * 
- * ####  -> *(Textual Block Nodes)*
+ * #####  -> *(Textual Block Nodes)*
  * ```
  * 
  *      .EmptyParagraph
@@ -70,7 +477,7 @@
  * 
  * ```
  * 
- * ####  -> *(Container Block Nodes)*
+ * #####  -> *(Container Block Nodes)*
  * ```
  * 
  *      .Doc
@@ -93,7 +500,7 @@
  * 
  * ```
  * 
- * ### *(Marks)*
+ * #### *(Marks)*
  * ```
  * 
  *   .LinkMark
@@ -109,7 +516,7 @@
  * ```
  *
  */
-export namespace KBProse {
+export namespace KB.Prose {
 
     /*********************************************************************************************************
     **********************************************************************************************************
@@ -1281,9 +1688,19 @@ export namespace KBProse {
 
 }
 
+export namespace KB.TipTap {
+
+    export type Node = {
+
+    }
+
+}
+
 /**
+ * ***
  * 
- * ## Types
+ * ## KB.Num namespace
+ * 
  * ```ts
  * KBNum.Int0To10
  *      .Int0To100
@@ -1294,7 +1711,7 @@ export namespace KBProse {
  * ```
  *
  */
-export namespace KBNum {
+export namespace KB.Num {
 
     /***************************************************************************************************************************
     ****************************************************************************************************************************

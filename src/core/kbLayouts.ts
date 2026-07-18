@@ -1,15 +1,4 @@
-type KBLayoutLine = string[]
-
-type KBLayoutType = {
-   id: string
-   label: string
-   locales: string | readonly string[]
-   script: string
-   direction: "ltr" | "rtl"
-   matrix: readonly KBLayoutLine[]
-}
-
-type KBListType = Record < string, KBLayoutType >
+import { KB } from "./types/KBTypes"
 
 /**
  * Represents a keyboard layout used to locate neighboring keys.
@@ -48,14 +37,14 @@ export class KBLayout {
    readonly direction: "ltr" | "rtl"
 
    /** Approximate row-and-column representation of the unmodified keys. */
-   readonly matrix: readonly KBLayoutLine[]
+   readonly matrix: readonly KB.Keyboard.Row[]
 
    /**
     * Creates a keyboard layout.
     *
     * @param layout - Layout metadata and its approximate key matrix.
     */
-   constructor(layout: KBLayoutType) {
+   constructor(layout: KB.Keyboard.Layout) {
       this.id = layout.id
       this.label = layout.label
       this.locales = layout.locales
@@ -249,13 +238,4 @@ export const KBList = {
          ["", "ù", "z", "x", "c", "v", "b", "n", "m", ",", ".", "é", ""]
       ]
    })
-} satisfies KBListType
-
-export type KBLayoutName =
-    | "qwertyUs"
-    | "qwertyUk"
-    | "azertyLegacy"
-    | "azertyStandard"
-    | "azertyBelgian"
-    | "qwertyCanadianMultilingual"
-    | "qwertyCanadianFrenchLegacy"
+} satisfies KB.Keyboard.List
