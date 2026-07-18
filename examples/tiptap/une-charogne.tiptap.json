@@ -1,0 +1,172 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": { "level": 1 },
+      "content": [{ "type": "text", "text": "Une Charogne" }]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Rappelez-vous " },
+        { "type": "text", "marks": [{ "type": "bold" }], "text": "l'objet que nous vîmes" },
+        { "type": "text", "text": ", mon âme," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Ce beau matin d'été si doux :" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Au détour d'un sentier une charogne infâme" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Sur un lit semé de cailloux," }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Les jambes en l'air, comme une femme lubrique," },
+        { "type": "text", "marks": [{ "type": "subscript" }], "text": "1" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Brûlante et suant les poisons," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Ouvrait d'une façon nonchalante et cynique" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Son ventre plein d'exhalaisons." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "marks": [{ "type": "italic" }], "text": "Le soleil rayonnait sur cette pourriture," },
+        { "type": "hardBreak" },
+        { "type": "text", "marks": [{ "type": "italic" }], "text": "Comme afin de la cuire à point," },
+        { "type": "hardBreak" },
+        { "type": "text", "marks": [{ "type": "italic" }], "text": "Et de rendre au centuple à la grande Nature" },
+        { "type": "hardBreak" },
+        { "type": "text", "marks": [{ "type": "italic" }], "text": "Tout ce qu'ensemble elle avait joint ;" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Et le ciel regardait la carcasse superbe" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Comme une fleur s'épanouir." },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "La puanteur était si forte, que sur l'herbe" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Vous crûtes vous évanouir." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Les mouches bourdonnaient sur ce ventre putride," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "D'où sortaient de noirs bataillons" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "De larves, qui coulaient comme un épais liquide" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Le long de ces vivants haillons." },
+        { "type": "text", "marks": [{ "type": "subscript" }], "text": "2" }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Tout cela descendait, montait comme une vague," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Ou s'élançait en pétillant ;" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "On eût dit que le corps, enflé d'un souffle vague," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Vivait en se multipliant." }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            { "type": "text", "text": "Et ce monde rendait une étrange musique," },
+            { "type": "hardBreak" },
+            { "type": "text", "text": "Comme l'eau courante et le vent," },
+            { "type": "hardBreak" },
+            { "type": "text", "text": "Ou le grain qu'un vanneur d'un mouvement rythmique" },
+            { "type": "hardBreak" },
+            { "type": "text", "text": "Agite et tourne dans son van." }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Les formes s'effaçaient et n'étaient plus qu'un rêve," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Une ébauche lente à venir," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Sur la toile oubliée, et que l'artiste achève" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Seulement par le souvenir." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Derrière les rochers une chienne inquiète" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Nous regardait d'un œil fâché," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Épiant le moment de reprendre au squelette" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Le morceau qu'elle avait lâché." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Et pourtant vous serez semblable à cette ordure," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "À cette horrible infection," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Étoile de mes yeux, soleil de ma nature," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Vous, mon ange et ma passion !" }
+      ]
+    },
+    { "type": "horizontalRule" },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Oui ! telle vous serez, ô la reine des grâces," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Après les derniers sacrements," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Quand vous irez, sous l'herbe et les floraisons grasses," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Moisir parmi les ossements." }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        { "type": "text", "text": "Alors, ô ma beauté ! dites à la vermine" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Qui vous mangera de baisers," },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "Que j'ai gardé la forme et l'essence divine" },
+        { "type": "hardBreak" },
+        { "type": "text", "text": "De mes amours décomposés !" }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": { "level": 4 },
+      "content": [
+        { "type": "text", "marks": [{ "type": "italic" }], "text": "Charles Baudelaire" }
+      ]
+    }
+  ]
+}
+
